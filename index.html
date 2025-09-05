@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Máquina de Edição - Top Viral</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    color: #fff;
+  }
+  header {
+    background: #222;
+    padding: 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+  }
+  nav ul {
+    list-style: none;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+  }
+  nav ul li {
+    margin: 0 15px;
+  }
+  nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .section {
+    padding: 40px 20px;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #e91e63;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  button:hover {
+    background-color: #c2185b;
+  }
+  #resultado {
+    margin-top: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  /* Efeitos extras para textos e vídeos aqui, se quiser você pode personalizar mais */
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Máquina de Edição - Top Viral</h1>
+  <nav>
+    <ul>
+      <li><a href="#autoedit">Auto-Edits</a></li>
+      <li><a href="#efeitos">Efeitos</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="autoedit" class="section">
+  <h2>Auto-Edits Rápidos</h2>
+  <p>Suba seus vídeos de futebol ou Free Fire e bora automatizar a edição!</p>
+  <input type="file" multiple id="videosUpload" accept="video/*" />
+  <input type="file" accept="audio/*" id="backgroundMusic" />
+  <button onclick="startEditing()">Começar Edição</button>
+  <div id="resultado"></div>
+</section>
+
+<section id="efeitos" class="section">
+  <h2>Aplicar Efeitos</h2>
+  <p>Adicione efeitos profissionais aos seus vídeos</p>
+  <button onclick="applyEffect()">Aplicar Efeito Automático</button>
+  <div style="margin-top:20px;">
+    <video id="videoPreview" width="600" controls></video>
+  </div>
+</section>
+
+<section id="galeria" class="section">
+  <h2>Galeria de Edits</h2>
+  <p>Veja os vídeos editados automaticamente!</p>
+  <div class="grid" id="iaGallery"></div>
+</section>
+
+<!-- Se desejar, uma área extra para hashtags ou efeitos especiais finalizados -->
+<div class="section" id="hashtagsSection">
+  <h2>Gerador de Hashtags Apelonas</h2>
+  <button onclick="generateHashtags()">Gerar Hashtags</button>
+  <div id="hashtagsResult" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+
+<footer>
+  <p>© 2025. Máquina de Edição Rapidinha | Tudo para bombar no TikTok</p>
+</footer>
+
+<script>
+  // Variáveis globais
+  let videosArray = [];
+
+  // Função para começar a edição automática
+  function startEditing() {
+    const videos = document.getElementById('videosUpload').files;
+    const musicFile = document.getElementById('backgroundMusic').files[0];
+
+    if (videos.length === 0 || !musicFile) {
+      alert("Selecione vídeos e uma música para editar!");
+      return;
+    }
+
+    document.getElementById('resultado').innerHTML = "<p>Processando seus vídeos... Aguarde!</p>";
+    document.getElementById('iaGallery').innerHTML = '';
+
+    // Simulação de edição
+    for (let i = 0; i < videos.length; i++) {
+      const url = URL.createObjectURL(videos[i]);
+      videosArray.push(url);
+
+      const videoEl = document.createElement('video');
+      videoEl.src = url;
+      videoEl.width = 200;
+      videoEl.controls = true;
+      // Aqui você pode criar efeitos fake de edição
+
+      const container = document.createElement('div');
+      container.style.border = '2px solid #444';
+      container.style.borderRadius = '8px';
+      container.style.padding = '5px';
+      container.appendChild(videoEl);
+      document.getElementById('iaGallery').appendChild(container);
+    }
+
+    document.getElementById('resultado').innerHTML = "<p>Edits feitos! Veja na galeria acima.</p>";
+  }
+
+  // Função para aplicar efeitos no vídeo de preview
+  function applyEffect() {
+    const video = document.getElementById('videoPreview');
+    // Aqui pode colocar efeitos de filtros, mas por agora carrega um vídeo de exemplo
+    video.src = "https://www.w3schools.com/html/mov_bbb.mp4";
+  }
+
+  // Função para gerar hashtags apelonas
+  function generateHashtags() {
+    const temas = ['#Viral🔥', '#Top🔥', '#GameOn🚀', '#Insano💥', '#FórmulaDaViral', '#Trending🚀'];
+    const emojis = ['🔥', '💥', '🚀', '🎯', '🔥'];
+    let geradas = [];
+
+    for (let i = 0; i < 5; i++) {
+      const randTema = temas[Math.floor(Math.random() * temas.length)];
+      const randEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      geradas.push(randTema + randEmoji);
+    }
+
+    document.getElementById('hashtagsResult').innerHTML = geradas.join(' ');
+  }
+</script>
+
+</body>
+</html>
